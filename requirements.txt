@@ -1,0 +1,2 @@
+mosdiary==0.3.2
+tzdata

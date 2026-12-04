@@ -1,0 +1,28 @@
+[Unit]
+Description=Telegram bot for MES homework and schedule
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=mes-homework
+Group=mes-homework
+WorkingDirectory=/opt/mes-homework-bot
+ExecStart=/opt/mes-homework-bot/.venv/bin/python -X utf8 -u /opt/mes-homework-bot/telegram_homework.py
+ExecStopPost=/usr/bin/rm -f /var/lib/mes-homework-bot/mesh-login.png
+Environment=MESH_DATA_DIR=/var/lib/mes-homework-bot
+Environment=MESH_CONFIG_PATH=/var/lib/mes-homework-bot/schedule-config.json
+Environment=MESH_HEADLESS=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=mes-homework-bot
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+{
+  "users": {},
+  "mesh_group": "1",
+  "groups": {
+    "1": {},
+    "2": {}
+  },
+  "publication": {
+    "chat_id": null,
+    "message_thread_id": null,
+    "homework_thread_id": null
+  },
+  "public_access": false,
+  "admins": [],
+  "owner_id": null,
+  "owner_username": ""
+}
