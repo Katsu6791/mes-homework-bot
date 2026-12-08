@@ -34,6 +34,7 @@ CONFIG = Path(os.environ.get(
     "MESH_CONFIG_PATH", Path(__file__).resolve().with_name("schedule-config.json"),
 )).expanduser()
 SPLIT_SUBJECTS = {"иностранный (английский) язык", "английский язык", "информатика", "программирование"}
+OWNER_ID = os.environ.get("TELEGRAM_OWNER_ID")
 TOKEN_CONFIG = LOCAL / "telegram-homework-token.txt"
 INTERVAL = 300
 MOSCOW = ZoneInfo("Europe/Moscow")
@@ -827,6 +828,11 @@ def main():
     allowed = {int(user): group for user, group in config["users"].items()}
     admins = {int(user) for user in config.get("admins", [])}
     owner_id = config.get("owner_id")
+    if OWNER_ID is not None:
+        try:
+            owner_id = int(OWNER_ID)
+        except ValueError:
+            raise ValueError("TELEGRAM_OWNER_ID должен быть числовым Telegram ID.") from None
     owner_username = config.get("owner_username", "").lstrip("@").casefold()
     if owner_id is not None and (type(owner_id) is not int or owner_id <= 0):
         raise ValueError("owner_id должен быть положительным числовым Telegram ID.")
